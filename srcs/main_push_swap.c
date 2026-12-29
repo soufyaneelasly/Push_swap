@@ -1,5 +1,5 @@
 #include "/includes/push_swap.h"
-
+#include "/parse/parse_args.c"
 int main(int argc, char *argv[]){
 
     t_ctx = ctx;
@@ -11,6 +11,8 @@ int main(int argc, char *argv[]){
     //t_ctx ctx = {0,0,0,0}
 
     ft_bzero(&ctx,sizeof(ctx));
+    
+    
     if(!parse_args(argv)){
         {
 		stack_free(&ctx.a);

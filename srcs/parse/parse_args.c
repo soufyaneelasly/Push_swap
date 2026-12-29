@@ -55,6 +55,34 @@ int parse_flag(t_ctx *ctx,char *arg){
         }
 
         *(ctx).strategy=strategy;
-        
+        return  1;
+
+
+}
+
+
+int parse_args(t_ctx *ctx,int argc,char **argv){
+
+    int i ; 
+    i=1;
+    while(i<argc){
+        if (argv[1][0]=='-' && argv[1][1]=='-'){
+            if (!parse_flag(t_ctx,argv[1])){
+                return 0;
+            }
+
+        }else if (!add_numbres(ctx,argv[i])){
+            return 0; 
+        }
+        i++;
+
+    }
+    if(*(ctx).strategy==START_NONE){
+        *(ctx).strategy=START_ADAPTIVE;
+    }
+
+
+    return  1;
+
 
 }
