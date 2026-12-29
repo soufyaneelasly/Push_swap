@@ -1,29 +1,44 @@
 #include "push_swap.h"
                 
+int stack_contains(t_stack *stack, int value)
+{
+    t_node *node;
+    int     i;
 
-int satck_contain(t_ctx *stack , int  value ){
-                                      
-t_node node;
-
-node = (*stack).top;
-while(node!=NULL){
- if(node !=NULL){
-    if((*node).value==value){
-        return (1);
+    node = stack->top;
+    i = 0;
+    while (i < stack->size)
+    {
+        if (node->value == value)
+            return (1);
+        node = node->next;
+        i++;
     }
-    node= *(node).next;
-
- }
-
+    return (0);
 }
-return 0 ; 
-                                           
-}
+int stack_add_bottom(t_stack *stack, int value)
+{
+    t_node *node;
 
+    node = malloc(sizeof(t_node));
+    if (!node)
+        return (0);
+    node->value = value;
+    node->rank = 0;
 
-int satck_add_buttom(){
-
-    
-
-
+    if (!stack->top)
+    {
+        node->next = node;
+        node->prev = node;
+        stack->top = node;
+    }
+    else
+    {
+        node->next = stack->top;
+        node->prev = stack->top->prev;
+        stack->top->prev->next = node;
+        stack->top->prev = node;
+    }
+    stack->size++;
+    return (1);
 }
