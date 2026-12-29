@@ -1,36 +1,51 @@
-#include "/includes/push_swap.h"
-#include "/parse/parse_args.c"
-int main(int argc, char *argv[]){
+// #include "push_swap.h"
+#include "push_swap.h"
+#include <unistd.h>
 
-    t_ctx = ctx;
+void	ft_bzero(void *s, size_t n)
+{
+	size_t	i;
 
-    if (argc==1){
-        return  0 ;
-    }
+	i = 0;
+	while (i < n)
+	{
+		((char *)s)[i] = 0;
+		i++;
+	}
+}
 
-    //t_ctx ctx = {0,0,0,0}
+size_t	ft_strlen(const char *s)
+{
+	size_t	i;
 
-    ft_bzero(&ctx,sizeof(ctx));
-    
-    
-    if(!parse_args(argv)){
-        {
+	i = 0;
+	while (s[i])
+		i++;
+	return (i);
+}
+
+void	ft_putstr_fd(int fd, const char *s)
+{
+	if (!s)
+		write(fd, "(null)", 6);
+	else
+		write(fd, s, ft_strlen(s));
+}
+
+int	main(int argc, char **argv)
+{
+	t_ctx	ctx;
+
+	if (argc == 1)
+		return (0);
+	ft_bzero(&ctx, sizeof(ctx));
+	if (!parse_args(&ctx, argc, argv))
+     
+	{
 		stack_free(&ctx.a);
-		ft_putstr_fd("Error\n", 2);
+		ft_putstr_fd(2,"Error\n");
 		return (1);
-	    }
-
-    }   
-
-//    if (compute_disorder(satck a)<1){
-//    }
-//    if (ctx.bench=1){
-//     print();
-//    }
-
-
-		stack_free(&ctx.a);
-
-
-
+	}
+	stack_free(&ctx.a);
+	return (0);
 }
