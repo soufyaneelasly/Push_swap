@@ -97,7 +97,7 @@ int parse_args(t_ctx *ctx,int argc,char **argv){
     i=1;
     while(i<argc){
         if (argv[1][0]=='-' && argv[1][1]=='-'){
-            if (!parse_flag(ctx,argv[1])){
+            if (!parse_flag(ctx,argv[i])){
                 return 0;
             }
  

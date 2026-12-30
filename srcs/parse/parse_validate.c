@@ -24,7 +24,7 @@ int read_numbre(char **str,int *value){
             (*str)++;
 
         }
-        if(**str<'0' && **str >'9'){
+        if(**str<'0' || **str >'9'){
 
             return 0 ; 
         }
