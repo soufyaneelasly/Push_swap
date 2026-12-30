@@ -1,13 +1,12 @@
-int is_space(char arg){
+#include "push_swap.h"
 
-   return  (arg==' ' || arg>=9 && arg<=13)
+int is_space(char x){
+
+   return  (x==' ' || (x>=9 && x<=13));
 }
 
 
-int read_numbre(){
-
-
-}
+ 
 
 
 int read_numbre(char **str,int *value){
@@ -22,10 +21,10 @@ int read_numbre(char **str,int *value){
             if(**str=='-'){
                 sign=-1;
             }
-            *str++;
+            (*str)++;
 
         }
-        if(str<'0' && str >'9'){
+        if(**str<'0' && **str >'9'){
 
             return 0 ; 
         }
@@ -42,27 +41,28 @@ int read_numbre(char **str,int *value){
 
             }
         
-            if (**str!='\0' && !is_space(str){
+            if (**str!='\0' && !is_space(**str)){
 
                 return (0);
             }
+
             *(value)=(int)(result*sign);
-        )
+        
         return 1 ; 
 }
 
-
-int add_numbre(c_ctx *ctx ,  char *arg){    
+  
+int	add_numbers(t_ctx *stack, char *arg){
 
     int  value=0 ;
     int count ; 
-
-    s_ctx stack ;
+    count=0;
+    // t_ctx stack ;
 
     while (*arg){
         
 
-        if (is_space(arg)){
+        if (is_space(*arg)){
 
             arg++;
 
@@ -72,10 +72,10 @@ int add_numbre(c_ctx *ctx ,  char *arg){
                 return  0 ;
             }
 
-            if (satck_contain(&(*(satck).a)), value ){
+            if (stack_contains(&stack->a, value )){
                 return 0 ;
             }
-            if (!satck_add_buttom()){
+            if (!stack_add_bottom(&stack->a,value)){
                 return 0;
             }
             count++;

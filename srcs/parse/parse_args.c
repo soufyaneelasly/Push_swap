@@ -1,6 +1,16 @@
 #include "push_swap.h"
 
 
+static size_t	ft_strlen(const char *s)
+{
+	size_t	i;
+
+	i = 0;
+	while (s[i])
+		i++;
+	return (i);
+}
+
 int		ft_strncmp(const char *s1, const char *s2, size_t n)
 {
 	unsigned int	i;
@@ -33,19 +43,19 @@ static int is_flag(char *arg , char *name){
 static t_strategy get_strategy(char *arg){
 
     if(is_flag(arg,"--simple")){
-        return simple;
-    }
+        return START_SIMPLE;
+    }   
     
     if(is_flag(arg,"--medium")){
-        return medium;
+        return START_MEDIUM;
     }
 
     if(is_flag(arg,"--complex")){
-        return complex;
+        return  START_COMPLEX;
     }
 
     if(is_flag(arg,"--adaptive")){
-        return adaptive;
+        return  START_ADAPTIVE;
     }
 
     return (START_NONE);
@@ -63,18 +73,18 @@ int parse_flag(t_ctx *ctx,char *arg){
 
     if(is_flag(arg,"--bench")){
 
-        *(ctx).bench=1;
+        ctx->bench=1;
         return 1;
         }
 
 
         strategy = get_strategy(arg);
 
-        if (strategy ==START_NONE || *(ctx).strategy!=START_NONE ){
+        if (strategy ==START_NONE || ctx->strategy!=START_NONE ){
             return 0 ;
         }
 
-        *(ctx).strategy=strategy;
+        ctx->strategy=strategy;
         return  1;
 
 
@@ -87,18 +97,18 @@ int parse_args(t_ctx *ctx,int argc,char **argv){
     i=1;
     while(i<argc){
         if (argv[1][0]=='-' && argv[1][1]=='-'){
-            if (!parse_flag(t_ctx,argv[1])){
+            if (!parse_flag(ctx,argv[1])){
                 return 0;
             }
-
-        }else if (!add_numbres(ctx,argv[i])){
+ 
+        }else if (!add_numbers(ctx,argv[i])){
             return 0; 
         }
         i++;
 
     }
-    if(*(ctx).strategy==START_NONE){
-        *(ctx).strategy=START_ADAPTIVE;
+    if(ctx->strategy==START_NONE){
+        ctx->strategy=START_ADAPTIVE;
     }
 
 

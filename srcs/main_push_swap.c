@@ -1,6 +1,7 @@
 // #include "push_swap.h"
 #include "push_swap.h"
 #include <unistd.h>
+#include<stdio.h>
 
 void	ft_bzero(void *s, size_t n)
 {
@@ -46,6 +47,9 @@ int	main(int argc, char **argv)
 		ft_putstr_fd(2,"Error\n");
 		return (1);
 	}
+
+	printf("l3z");
+
 	stack_free(&ctx.a);
 	return (0);
 }

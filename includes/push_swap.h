@@ -22,11 +22,11 @@ typedef struct s_stack
 
 typedef enum e_strategy
 {
-	STRAT_NONE,
-	STRAT_SIMPLE,
-	STRAT_MEDIUM,
-	STRAT_COMPLEX,
-	STRAT_ADAPTIVE
+	START_NONE,
+	START_SIMPLE,
+	START_MEDIUM,
+	START_COMPLEX,
+	START_ADAPTIVE
 }	t_strategy;
 
 typedef struct s_ctx
@@ -40,6 +40,7 @@ typedef struct s_ctx
 int		parse_args(t_ctx *ctx, int argc, char **argv);
 int		parse_flag(t_ctx *ctx, char *arg);
 int		add_numbers(t_ctx *ctx, char *arg);
+int		add_number(t_ctx *ctx, char *arg);
 int		stack_add_bottom(t_stack *stack, int value);
 int		stack_contains(t_stack *stack, int value);
 void	stack_free(t_stack *stack);
