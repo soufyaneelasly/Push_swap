@@ -72,5 +72,7 @@ void	apply_op(t_ctx *ctx, t_op op);
 void	do_op(t_ctx *ctx, t_op op);
 size_t	ft_strlen(const char *s);
 void	ft_putstr_fd(int fd, const char *s);
+void	ft_bzero(void *s, size_t n);
+ void    print_stack(t_stack *stack);
 
 #endif

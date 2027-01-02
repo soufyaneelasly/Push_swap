@@ -32,6 +32,7 @@ int	stack_add_bottom(t_stack *stack, int value)
 	return (1);
 }
  
+ /// to use 
 
 void	stack_link_bottom(t_stack *stack, t_node *node)
 {
