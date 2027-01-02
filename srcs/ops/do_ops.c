@@ -97,3 +97,13 @@ void apply_op(t_ctx *ctx , t_op op){
 
 
 }
+
+
+
+void do_op(t_ctx *ctx ,t_op op){
+
+    apply_op(ctx,op);
+    ft_putstr_fd(1,op_name(op));
+    write(1,"\n",1);
+    ctx ->count[op]++;
+}
